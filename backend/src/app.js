@@ -13,16 +13,19 @@ app.use(helmet());
 
 const allowedOrigins = env.clientUrl
   .split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin) || env.nodeEnv === 'development') {
+      const normalizedOrigin = origin ? origin.replace(/\/+$/, '') : '';
+      if (!origin || allowedOrigins.includes(normalizedOrigin) || env.nodeEnv === 'development') {
         return callback(null, true);
       }
-      return callback(new Error('Origin not allowed by CORS policy.'));
+      const corsError = new Error('Origin not allowed by CORS policy.');
+      corsError.statusCode = 403;
+      return callback(corsError);
     },
     credentials: true,
   })
