@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 import AppLayout from './components/layout/AppLayout';
 import LoadingSpinner from './components/common/LoadingSpinner';
+import ServerWakeupBanner from './components/common/ServerWakeupBanner';
 
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -38,6 +39,7 @@ const ProtectedPage = ({ children }) => (
 const App = () => (
   <BrowserRouter>
     <AuthProvider>
+      <ServerWakeupBanner />
       <Routes>
         <Route
           path="/login"
